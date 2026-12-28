@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>마이 베스트 2026</title>
-<meta name="description" content="2026년 나의 최고의 영화, 시리즈, 음악, 책, 장소와 가장 잘한 일, 아쉬운 일, 행복했던 순간을 적으면 인스타 스토리 크기의 이미지 한 장으로 만들어 주는 연말 결산 페이지. 고른 것을 익명으로 부문별 전당에 붙이고 다른 사람들의 베스트도 볼 수 있다. 짙은 네이비 바탕에 금박 세리프 글자를 크게 쌓은 갈라 초대장 같은 모습. 올해의 베스트, 연말 어워즈, year in review card, hall of fame wall.">
+<meta name="description" content="2026년 나의 최고의 영화, 시리즈, 음악, 책, 공연·전시, 유튜브, 아이템, 장소를 적으면 인스타 스토리 크기의 이미지 한 장으로 만들어 주는 연말 결산 페이지. 고른 것을 익명으로 부문별 전당에 붙이고 다른 사람들의 베스트도 볼 수 있다. 짙은 네이비 바탕에 금박 세리프 글자를 크게 쌓은 갈라 초대장 같은 모습. 올해의 베스트, 연말 어워즈, year in review card, hall of fame wall.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@96,500&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
@@ -33,11 +33,8 @@ nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
 
 <style>
 #write .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px;padding-bottom:64px;align-items:start}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid #dcbc7866}
+.row{display:grid;grid-template-columns:94px minmax(0,1fr);border-bottom:1px solid #dcbc7866}
 h2.g{font:600 24px/1.4 var(--ko);width:fit-content;margin-top:30px}
-#me .row{grid-template-columns:minmax(0,1fr);padding-top:14px}#me input{height:48px;padding:0}
-.ck{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:8px;cursor:pointer}
-.ck input{width:22px;height:22px;flex:none;accent-color:#dcbc78}
 @media(min-width:641px){#card{position:sticky;top:16px}}
 .who{border:1px solid var(--gold);background:var(--deep);padding:16px 18px;margin-bottom:26px}
 h2.lineh{margin-top:48px;font-size:28px}.last{margin:12px 0 0}.last input{font:600 20px var(--ko)}
@@ -63,15 +60,12 @@ input:focus-visible{outline-offset:-3px}
 <div class="who"><label for="f-name">이름</label><input id="f-name" maxlength="12" placeholder="예: 민지" aria-describedby="who-d"><p id="who-d">선택이에요. 내 이미지에만 들어가고 전당에는 안 올라가요.</p></div>
 <h2 class="g">올해의 취향</h2>
 <div id="rows"></div>
-<h2 class="g">올해의 나</h2>
-<div id="me"></div>
-<label class="ck" for="f-share"><input type="checkbox" id="f-share"><span>위 세 가지도 익명으로 전당에 붙일래요</span></label>
 <h2 class="g lineh"><label for="f-line">올 한 해 한줄평</label></h2>
 <div class="who last"><input id="f-line" maxlength="40" placeholder="예: 정신없었지만 많이 웃은 한 해" aria-describedby="line-d"><p id="line-d">40자까지 쓸 수 있어요. 내 이미지에만 들어가요.</p></div>
 <div id="skins" role="group" aria-label="이미지 배경색"><span>배경색</span></div>
 <div class="acts"><button type="submit" class="main" id="save">이미지로 저장</button><button type="button" id="post">익명으로 전당에 붙이기</button><button type="button" id="unpost" hidden>붙인 것 떼기</button></div>
 <p id="msg" role="status"></p>
-<p class="small">빈칸은 이미지에서 빠져요. 전당에는 올해의 취향만 올라가고, 올해의 나는 위에서 고를 때만 올라가요. 이름과 한줄평은 올라가지 않아요.</p>
+<p class="small">빈칸은 이미지에서 빠져요. 전당에는 올해의 취향만 올라가고, 이름과 한줄평은 올라가지 않아요.</p>
 </form>
 <canvas id="card" width="1080" height="1920" role="img" aria-label="내 베스트 이미지 미리보기"></canvas>
 </div></main>
@@ -101,24 +95,21 @@ const CATS=[
  ['drama','시리즈','올해 최고의 시리즈'],
  ['music','음악','곡 제목 - 가수'],
  ['book','책','올해 최고의 책'],
+ ['show','공연·전시','콘서트, 뮤지컬, 전시'],
+ ['video','유튜브','채널이나 영상'],
+ ['item','아이템','올해 가장 잘 산 것'],
  ['place','장소','여행지, 맛집, 카페 어디든']];
-const ME=[
- ['good','가장 잘한 일','예: 운동을 시작한 것','잘한 일'],
- ['regret','가장 아쉬운 일','예: 여행을 미룬 것','아쉬운 일'],
- ['happy','가장 행복했던 순간','예: 친구들과 본 바다','행복했던 순간']];
-const ALL=[...CATS,...ME],isMe=k=>ME.some(c=>c[0]===k);
 const SKINS=[['네이비','#04184a','#ffffff'],['와인','#4a0a1f','#ffffff'],['딥그린','#07352b','#ffffff'],['아이보리','#f6f0e2','#04184a']];
 const KEY='mybest2026';
 let store=null,opened=false;
-let S={v:{},name:'',line:'',share:false,skin:0,ids:{}},picks=[],seq=0,busy=false;
+let S={v:{},name:'',line:'',skin:0,ids:{}},picks=[],seq=0,busy=false;
 const say=t=>$('msg').textContent=t;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const clean=t=>String(t??'').replace(/\s+/g,' ').trim().slice(0,60);
 
 $('rows').innerHTML=CATS.map(([k,n,p])=>`<div class="row"><label for="f-${k}">${n}</label><input id="f-${k}" maxlength="60" placeholder="${p}"></div>`).join('');
-$('me').innerHTML=ME.map(([k,n,p])=>`<div class="row"><label for="f-${k}">${n}</label><input id="f-${k}" maxlength="40" placeholder="${p}"></div>`).join('');
 $('skins').insertAdjacentHTML('beforeend',SKINS.map(([n,c],i)=>`<button type="button" id="skin-${i}" aria-label="${n}" style="background:${c}"></button>`).join(''));
-$('walls').innerHTML=ALL.map(([k,n,,w])=>`<section><div class="w"><h2>2026 ${w||n}의 전당</h2><div class="wall" id="wall-${k}"></div></div></section>`).join('');
+$('walls').innerHTML=CATS.map(([k,n])=>`<section><div class="w"><h2>2026 ${n}의 전당</h2><div class="wall" id="wall-${k}"></div></div></section>`).join('');
 
 // ---------- 이미지 ----------
 function wrap(g,text,max){
@@ -150,10 +141,10 @@ function paint(cv,blanks){
   g.textAlign='left';g.textBaseline='middle';
   const nm=clean(S.name),K='"Noto Serif KR",serif';
   g.fillStyle=ink;g.font='700 42px '+B;g.fillText((nm?nm+'의 ':'')+'마이 베스트',64,916,940);
-  const on=c=>blanks||clean(S.v[c[0]]),A=CATS.filter(on),M=ME.filter(on),ln=clean(S.line),last=blanks||ln;
-  const wt=c=>clean(S.v[c[0]]).length>20?1.4:1,sum=[...A,...M].reduce((a,c)=>a+wt(c),0);
-  const gap=A.length&&M.length?36:0,u=Math.min(104,(1720-968-gap-(last?178:0))/Math.max(1,sum));
-  const x=M.length?356:236,w=1016-x;
+  const on=c=>blanks||clean(S.v[c[0]]),A=CATS.filter(on),ln=clean(S.line),last=blanks||ln;
+  const wt=c=>clean(S.v[c[0]]).length>20?1.4:1,sum=A.reduce((a,c)=>a+wt(c),0);
+  const u=Math.min(104,(1720-968-(last?178:0))/Math.max(1,sum));
+  const x=256,w=1016-x;
   let y=968;
   const rule=()=>{g.fillStyle=gold;g.fillRect(64,y-1,952,2)};
   const draw=c=>{
@@ -166,10 +157,8 @@ function paint(cv,blanks){
     l.forEach((q,i)=>g.fillText(q,x,m+(i-(l.length-1)/2)*s*1.15));
   };
   A.forEach(draw);
-  if(gap){y+=gap/2;rule();y+=gap/2}
-  M.forEach(draw);
   if(last){
-    y+=12;if(A.length||M.length)rule();
+    y+=12;if(A.length)rule();
     g.fillStyle=gold;g.font='600 34px '+K;g.fillText('올 한 해 한줄평',64,y+40);
     if(ln){
       let s=50,l;g.fillStyle=ink;
@@ -179,7 +168,7 @@ function paint(cv,blanks){
   }
 }
 async function fonts(){
-  const t='마이 베스트2026의'+ALL.map(c=>c[1]).join('')+Object.values(S.v).join('')+S.name+S.line+'올 한 해 한줄평';
+  const t='마이 베스트2026의'+CATS.map(c=>c[1]).join('')+Object.values(S.v).join('')+S.name+S.line+'올 한 해 한줄평';
   const L=(f,x)=>document.fonts.load(f,x);
   try{await Promise.race([Promise.all([L('500 40px "Bodoni Moda"','MYBEST2026'),L('600 40px "Noto Serif KR"',t),L('600 40px "IBM Plex Sans KR"',t),L('700 40px "IBM Plex Sans KR"',t)]),new Promise(r=>setTimeout(r,4000))])}catch{}
 }
@@ -187,7 +176,7 @@ async function preview(){const n=++seq;paint($('card'),true);await fonts();if(n=
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!clean(S.line)&&!ALL.some(c=>clean(S.v[c[0]])))return say('하나 이상 적어 주세요.');
+  if(!clean(S.line)&&!CATS.some(c=>clean(S.v[c[0]])))return say('하나 이상 적어 주세요.');
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;
   paint(cv,false);
   const url=cv.toDataURL('image/png');
@@ -212,12 +201,11 @@ function buttons(){
 async function sync(remove){
   if(busy)return;
   if(!store)return say('전당에 아직 연결되지 않았어요. 잠시 뒤 다시 눌러 주세요. 이미지 저장은 그대로 돼요.');
-  const val=k=>isMe(k)&&!S.share?'':clean(S.v[k]);
-  if(!remove&&!ALL.some(c=>val(c[0])))return say('전당에 붙일 것을 하나 이상 적어 주세요.');
+  if(!remove&&!CATS.some(c=>clean(S.v[c[0]])))return say('전당에 붙일 것을 하나 이상 적어 주세요.');
   busy=true;buttons();say(remove?'떼는 중이에요.':'붙이는 중이에요.');
   try{
-    for(const k of new Set([...ALL.map(c=>c[0]),...Object.keys(S.ids)])){
-      const t=remove?'':val(k);
+    for(const k of new Set([...CATS.map(c=>c[0]),...Object.keys(S.ids)])){
+      const t=remove?'':clean(S.v[k]);
       if(t){await store.put(k,t);S.ids[k]=1}
       else if(S.ids[k]){await store.del(k);delete S.ids[k]}
       keep();
@@ -229,7 +217,7 @@ async function sync(remove){
 $('post').onclick=()=>sync(false);$('unpost').onclick=()=>sync(true);
 
 function walls(){
-  for(const [k] of ALL){
+  for(const [k] of CATS){
     const m=new Map();
     for(const p of picks){
       if(p.c!==k)continue;const t=clean(p.t);if(!t)continue;
@@ -266,12 +254,11 @@ async function load(){
 function start(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
   const o=saved;
-  if(o?.v)S={v:{...o.v},name:o.name||'',line:o.line||'',share:!!o.share,skin:SKINS[o.skin]?o.skin:0,ids:{...o.ids}};
-  delete S.v.food;
-  for(const [k] of ALL){const e=$('f-'+k);e.value=S.v[k]||'';e.oninput=()=>{S.v[k]=e.value;keep();preview()}}
+  if(o?.v)S={v:{...o.v},name:o.name||'',line:o.line||'',skin:SKINS[o.skin]?o.skin:0,ids:{...o.ids}};
+  for(const k in S.v)if(!CATS.some(c=>c[0]===k))delete S.v[k];
+  for(const [k] of CATS){const e=$('f-'+k);e.value=S.v[k]||'';e.oninput=()=>{S.v[k]=e.value;keep();preview()}}
   $('f-name').value=S.name;$('f-name').oninput=e=>{S.name=e.target.value;keep();preview()};
   $('f-line').value=S.line;$('f-line').oninput=e=>{S.line=e.target.value;keep();preview()};
-  $('f-share').checked=S.share;$('f-share').onchange=e=>{S.share=e.target.checked;keep()};
   const mark=()=>SKINS.forEach((_,i)=>$('skin-'+i).setAttribute('aria-pressed',i===S.skin));
   SKINS.forEach((_,i)=>$('skin-'+i).onclick=()=>{S.skin=i;mark();keep();preview()});
   mark();buttons();walls();route();preview();

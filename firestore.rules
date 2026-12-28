@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function pickPath(id) { return /databases/$(db)/documents/picks/$(id); }
     function myLedger(c) { return /databases/$(db)/documents/ledger/$(request.auth.uid)/cats/$(c); }
-    function cats() { return ['movie', 'drama', 'music', 'book', 'place', 'good', 'regret', 'happy']; }
+    function cats() { return ['movie', 'drama', 'music', 'book', 'place', 'item', 'video', 'show', 'game']; }
     function valid() {
       return request.resource.data.keys().hasOnly(['c', 't'])
         && request.resource.data.c in cats()
