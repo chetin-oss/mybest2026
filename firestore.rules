@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function pickPath(id) { return /databases/$(db)/documents/picks/$(id); }
+    function myLedger(c) { return /databases/$(db)/documents/ledger/$(request.auth.uid)/cats/$(c); }
+    function cats() { return ['movie', 'drama', 'music', 'book', 'place', 'good', 'regret', 'happy']; }
+    function valid() {
+      return request.resource.data.keys().hasOnly(['c', 't'])
+        && request.resource.data.c in cats()
+        && request.resource.data.t is string
+        && request.resource.data.t.size() > 0
+        && request.resource.data.t.size() <= 60;
+    }
+
+    // 쪽지: 누구나 읽고, 붙인 사람만 고치거나 떼요. 부문마다 한 사람에 하나.
+    match /picks/{id} {
+      allow read: if true;
+      allow create: if request.auth != null && valid()
+        && getAfter(myLedger(request.resource.data.c)).data.pick == id;
+      allow update: if request.auth != null && valid()
+        && request.resource.data.c == resource.data.c
+        && get(myLedger(resource.data.c)).data.pick == id;
+      allow delete: if request.auth != null
+        && (resource == null || get(myLedger(resource.data.c)).data.pick == id);
+    }
+
+    // 소유 기록: 본인만 봐요. 이미 있는 남의 쪽지는 내 것으로 등록할 수 없어요.
+    match /ledger/{uid}/cats/{c} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && c in cats()
+        && request.resource.data.keys().hasOnly(['pick'])
+        && request.resource.data.pick is string
+        && !exists(pickPath(request.resource.data.pick))
+        && getAfter(pickPath(request.resource.data.pick)).data.c == c;
+      allow delete: if request.auth != null && request.auth.uid == uid
+        && !existsAfter(pickPath(resource.data.pick));
+    }
+  }
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마이 베스트 2026</title>
+<meta name="description" content="2026년 나의 최고의 영화, 시리즈, 음악, 책, 장소와 가장 잘한 일, 아쉬운 일, 행복했던 순간을 적으면 인스타 스토리 크기의 이미지 한 장으로 만들어 주는 연말 결산 페이지. 고른 것을 익명으로 부문별 전당에 붙이고 다른 사람들의 베스트도 볼 수 있다. 짙은 네이비 바탕에 금박 세리프 글자를 크게 쌓은 갈라 초대장 같은 모습. 올해의 베스트, 연말 어워즈, year in review card, hall of fame wall.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@96,500&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04184a;--deep:#021036;--ink:#fff;--gold:#dcbc78;--foil:linear-gradient(100deg,#a87f38 0%,#e9cf93 22%,#c49a4e 42%,#f3dfae 60%,#b88d43 80%,#dfc181 100%);--dis:"Bodoni Moda","Didot","Bodoni 72","Noto Serif KR",serif;--ko:"Noto Serif KR","AppleMyungjo",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{margin:0;color:var(--gold);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.w{max-width:1120px;margin:auto;padding-inline:max(5vw,16px)}
+button{font:inherit;font-weight:700;min-height:48px;border:1px solid var(--gold);border-radius:0;padding:8px 18px;background:none;color:var(--ink);cursor:pointer}
+button.main{background:var(--foil);color:#021036}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .w{padding-block:20px 28px}
+h1{font:500 clamp(46px,13.2vw,152px)/.86 var(--dis);letter-spacing:-.045em;margin-left:-.03em;padding:.04em .06em .06em 0;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:14px}
+.sub p{margin:0;font-weight:700;font-size:18px}
+nav{display:flex;gap:24px}
+nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+</style>
+<header><div class="w"><h1 lang="en">MY BEST 2026</h1><div class="sub"><p>마이 베스트, 올해 나의 최고를 한 장에</p><nav><a href="#write" id="nav-write">내 베스트 적기</a><a href="#hall" id="nav-hall">모두의 전당</a></nav></div></div></header>
+
+<style>
+#write .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px;padding-bottom:64px;align-items:start}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid #dcbc7866}
+h2.g{font:600 24px/1.4 var(--ko);width:fit-content;margin-top:30px}
+#me .row{grid-template-columns:minmax(0,1fr);padding-top:14px}#me input{height:48px;padding:0}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:8px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:#dcbc78}
+@media(min-width:641px){#card{position:sticky;top:16px}}
+.who{border:1px solid var(--gold);background:var(--deep);padding:16px 18px;margin-bottom:26px}
+h2.lineh{margin-top:48px;font-size:28px}.last{margin:12px 0 0}.last input{font:600 20px var(--ko)}
+.who label{color:var(--gold);font:600 18px var(--ko)}
+.who input{height:50px;padding:0;font-size:22px;border-bottom:1px solid #dcbc7866}
+.who p{margin:10px 0 0;font-size:14px;color:#c3cce4}
+.row:focus-within{border-color:#fff}
+.row label{display:grid;align-items:center;color:var(--gold);font:600 18px var(--ko)}
+input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:62px;border:0;border-radius:0;padding:0 8px;background:none;color:#fff}
+input::placeholder{color:#a9b4d3;font-weight:400}
+input:focus-visible{outline-offset:-3px}
+#skins{display:flex;gap:10px;align-items:center;margin:20px 0}
+#skins button{width:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--gold)}
+#skins button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#msg{min-height:1.6em;font-weight:600;margin:12px 0 0}
+.small{font-size:14px;margin:12px 0 0}
+#card{display:block;width:100%;height:auto;outline:1px solid #dcbc7866}
+@media(max-width:640px){#write .w{grid-template-columns:minmax(0,1fr)}#card{max-width:320px;margin:auto}}
+</style>
+<main id="write"><div class="w">
+<form id="form" autocomplete="off">
+<div class="who"><label for="f-name">이름</label><input id="f-name" maxlength="12" placeholder="예: 민지" aria-describedby="who-d"><p id="who-d">선택이에요. 내 이미지에만 들어가고 전당에는 안 올라가요.</p></div>
+<h2 class="g">올해의 취향</h2>
+<div id="rows"></div>
+<h2 class="g">올해의 나</h2>
+<div id="me"></div>
+<label class="ck" for="f-share"><input type="checkbox" id="f-share"><span>위 세 가지도 익명으로 전당에 붙일래요</span></label>
+<h2 class="g lineh"><label for="f-line">올 한 해 한줄평</label></h2>
+<div class="who last"><input id="f-line" maxlength="40" placeholder="예: 정신없었지만 많이 웃은 한 해" aria-describedby="line-d"><p id="line-d">40자까지 쓸 수 있어요. 내 이미지에만 들어가요.</p></div>
+<div id="skins" role="group" aria-label="이미지 배경색"><span>배경색</span></div>
+<div class="acts"><button type="submit" class="main" id="save">이미지로 저장</button><button type="button" id="post">익명으로 전당에 붙이기</button><button type="button" id="unpost" hidden>붙인 것 떼기</button></div>
+<p id="msg" role="status"></p>
+<p class="small">빈칸은 이미지에서 빠져요. 전당에는 올해의 취향만 올라가고, 올해의 나는 위에서 고를 때만 올라가요. 이름과 한줄평은 올라가지 않아요.</p>
+</form>
+<canvas id="card" width="1080" height="1920" role="img" aria-label="내 베스트 이미지 미리보기"></canvas>
+</div></main>
+
+<style>
+#hall section{padding-block:40px 48px}
+#hall section:nth-child(odd){background:var(--deep)}
+#hall h2{font:600 clamp(30px,5.8vw,50px)/1.25 var(--ko);letter-spacing:-.03em;margin-bottom:22px;width:fit-content}
+#note{padding-bottom:26px;margin:0 auto}
+.wall{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.slip{background:var(--foil);color:#021036;padding:12px 20px;font:600 var(--s)/1.3 var(--ko);max-width:100%;outline:1px solid #02103680;outline-offset:-5px}
+.slip small{display:block;font:600 14px "IBM Plex Sans KR",sans-serif}
+.none{margin:0}
+dialog{border:1px solid var(--gold);padding:18px;background:var(--bg);color:var(--ink);width:min(380px,92vw)}
+dialog::backdrop{background:#010922e0}
+dialog img{display:block;width:100%;max-height:64vh;object-fit:contain;-webkit-touch-callout:default}
+dialog p{font-weight:600;margin:12px 0}
+</style>
+<main id="hall" hidden><p id="note" class="w" role="status">전당을 여는 중이에요.</p><div id="walls"></div></main>
+<dialog id="dlg"><img id="shot" alt="완성된 마이 베스트 이미지"><p>이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.</p><button type="button" id="close" class="main">닫기</button></dialog>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i);
+const CATS=[
+ ['movie','영화','올해 최고의 영화'],
+ ['drama','시리즈','올해 최고의 시리즈'],
+ ['music','음악','곡 제목 - 가수'],
+ ['book','책','올해 최고의 책'],
+ ['place','장소','여행지, 맛집, 카페 어디든']];
+const ME=[
+ ['good','가장 잘한 일','예: 운동을 시작한 것','잘한 일'],
+ ['regret','가장 아쉬운 일','예: 여행을 미룬 것','아쉬운 일'],
+ ['happy','가장 행복했던 순간','예: 친구들과 본 바다','행복했던 순간']];
+const ALL=[...CATS,...ME],isMe=k=>ME.some(c=>c[0]===k);
+const SKINS=[['네이비','#04184a','#ffffff'],['와인','#4a0a1f','#ffffff'],['딥그린','#07352b','#ffffff'],['아이보리','#f6f0e2','#04184a']];
+const KEY='mybest2026';
+let store=null,opened=false;
+let S={v:{},name:'',line:'',share:false,skin:0,ids:{}},picks=[],seq=0,busy=false;
+const say=t=>$('msg').textContent=t;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const clean=t=>String(t??'').replace(/\s+/g,' ').trim().slice(0,60);
+
+$('rows').innerHTML=CATS.map(([k,n,p])=>`<div class="row"><label for="f-${k}">${n}</label><input id="f-${k}" maxlength="60" placeholder="${p}"></div>`).join('');
+$('me').innerHTML=ME.map(([k,n,p])=>`<div class="row"><label for="f-${k}">${n}</label><input id="f-${k}" maxlength="40" placeholder="${p}"></div>`).join('');
+$('skins').insertAdjacentHTML('beforeend',SKINS.map(([n,c],i)=>`<button type="button" id="skin-${i}" aria-label="${n}" style="background:${c}"></button>`).join(''));
+$('walls').innerHTML=ALL.map(([k,n,,w])=>`<section><div class="w"><h2>2026 ${w||n}의 전당</h2><div class="wall" id="wall-${k}"></div></div></section>`).join('');
+
+// ---------- 이미지 ----------
+function wrap(g,text,max){
+  const out=[];let line='';
+  for(const word of text.split(' ')){
+    const t=line?line+' '+word:word;
+    if(g.measureText(t).width<=max){line=t;continue}
+    if(line){out.push(line);line=''}
+    for(const ch of word){if(g.measureText(line+ch).width>max){out.push(line);line=''}line+=ch}
+  }
+  if(line)out.push(line);
+  return out;
+}
+function foil(g,text,x,y,size){
+  const c=document.createElement('canvas');c.width=1080;c.height=Math.ceil(size*1.1);
+  const o=c.getContext('2d'),gr=o.createLinearGradient(0,0,1080,c.height);
+  [[0,'#a87f38'],[.2,'#e9cf93'],[.38,'#c0964a'],[.56,'#f3dfae'],[.76,'#b1863d'],[1,'#dfc181']].forEach(a=>gr.addColorStop(...a));
+  o.font=`500 ${size}px "Bodoni Moda",Didot,"Bodoni 72",serif`;o.letterSpacing=-size*.045+'px';
+  o.fillStyle=gr;o.textBaseline='alphabetic';o.fillText(text,x,size*.85);
+  o.globalCompositeOperation='source-atop';
+  for(let i=0;i<c.height;i+=2){o.fillStyle=`rgba(${Math.sin(i*12.9)>0?'255,246,214':'70,44,8'},${.03+.07*Math.abs(Math.sin(i*78.2))})`;o.fillRect(0,i,1080,1.5)}
+  g.drawImage(c,0,y-size*.85);
+}
+function paint(cv,blanks){
+  const g=cv.getContext('2d'),[,bg,ink]=SKINS[S.skin],B='"IBM Plex Sans KR",sans-serif';
+  const gold=S.skin===3?'#86611f':'#dcbc78';
+  g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+  ['MY','BEST','2026'].forEach((t,i)=>foil(g,t,46,376+i*230,300));
+  g.textAlign='left';g.textBaseline='middle';
+  const nm=clean(S.name),K='"Noto Serif KR",serif';
+  g.fillStyle=ink;g.font='700 42px '+B;g.fillText((nm?nm+'의 ':'')+'마이 베스트',64,916,940);
+  const on=c=>blanks||clean(S.v[c[0]]),A=CATS.filter(on),M=ME.filter(on),ln=clean(S.line),last=blanks||ln;
+  const wt=c=>clean(S.v[c[0]]).length>20?1.4:1,sum=[...A,...M].reduce((a,c)=>a+wt(c),0);
+  const gap=A.length&&M.length?36:0,u=Math.min(104,(1720-968-gap-(last?178:0))/Math.max(1,sum));
+  const x=M.length?356:236,w=1016-x;
+  let y=968;
+  const rule=()=>{g.fillStyle=gold;g.fillRect(64,y-1,952,2)};
+  const draw=c=>{
+    const h=u*wt(c),m=y+h/2,t=clean(S.v[c[0]]);y+=h;
+    g.fillStyle=gold;g.font='600 34px '+K;g.fillText(c[1],64,m,x-84);
+    if(!t){g.globalAlpha=.4;g.fillRect(x,m+14,w,2);g.globalAlpha=1;return}
+    g.fillStyle=ink;
+    let s=Math.min(54,u*.62),l;
+    do{g.font='600 '+s+'px '+B;l=wrap(g,t,w);if(l.length===1||(l.length===2&&s*2.35<=h))break;s-=1}while(s>22);
+    l.forEach((q,i)=>g.fillText(q,x,m+(i-(l.length-1)/2)*s*1.15));
+  };
+  A.forEach(draw);
+  if(gap){y+=gap/2;rule();y+=gap/2}
+  M.forEach(draw);
+  if(last){
+    y+=12;if(A.length||M.length)rule();
+    g.fillStyle=gold;g.font='600 34px '+K;g.fillText('올 한 해 한줄평',64,y+40);
+    if(ln){
+      let s=50,l;g.fillStyle=ink;
+      do{g.font='600 '+s+'px '+K;l=wrap(g,ln,952);if(l.length===1||(l.length===2&&s<=42))break;s-=2}while(s>30);
+      l.forEach((q,i)=>g.fillText(q,64,y+96+i*s*1.25));
+    }
+  }
+}
+async function fonts(){
+  const t='마이 베스트2026의'+ALL.map(c=>c[1]).join('')+Object.values(S.v).join('')+S.name+S.line+'올 한 해 한줄평';
+  const L=(f,x)=>document.fonts.load(f,x);
+  try{await Promise.race([Promise.all([L('500 40px "Bodoni Moda"','MYBEST2026'),L('600 40px "Noto Serif KR"',t),L('600 40px "IBM Plex Sans KR"',t),L('700 40px "IBM Plex Sans KR"',t)]),new Promise(r=>setTimeout(r,4000))])}catch{}
+}
+async function preview(){const n=++seq;paint($('card'),true);await fonts();if(n===seq)paint($('card'),true)}
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!clean(S.line)&&!ALL.some(c=>clean(S.v[c[0]])))return say('하나 이상 적어 주세요.');
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;
+  paint(cv,false);
+  const url=cv.toDataURL('image/png');
+  const b=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
+  const file=new File([b],'mybest2026.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return say('공유 창에서 인스타그램을 고르거나 이미지를 저장할 수 있어요.')}
+    catch(x){if(x.name==='AbortError')return say('')}
+    $('shot').src=url;return $('dlg').showModal();
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);say('이미지를 저장했어요.');
+});
+$('close').onclick=()=>$('dlg').close();
+
+// ---------- 전당 ----------
+function buttons(){
+  const mine=Object.keys(S.ids).length>0;
+  $('post').textContent=mine?'전당에 붙인 것 고치기':'익명으로 전당에 붙이기';
+  $('unpost').hidden=!mine;$('post').disabled=$('unpost').disabled=busy;
+}
+async function sync(remove){
+  if(busy)return;
+  if(!store)return say('전당에 아직 연결되지 않았어요. 잠시 뒤 다시 눌러 주세요. 이미지 저장은 그대로 돼요.');
+  const val=k=>isMe(k)&&!S.share?'':clean(S.v[k]);
+  if(!remove&&!ALL.some(c=>val(c[0])))return say('전당에 붙일 것을 하나 이상 적어 주세요.');
+  busy=true;buttons();say(remove?'떼는 중이에요.':'붙이는 중이에요.');
+  try{
+    for(const k of new Set([...ALL.map(c=>c[0]),...Object.keys(S.ids)])){
+      const t=remove?'':val(k);
+      if(t){await store.put(k,t);S.ids[k]=1}
+      else if(S.ids[k]){await store.del(k);delete S.ids[k]}
+      keep();
+    }
+    if(remove){opened=false;say('전당에서 뗐어요.')}else{say('');opened=false;location.hash='hall'}
+  }catch{say('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+  busy=false;buttons();
+}
+$('post').onclick=()=>sync(false);$('unpost').onclick=()=>sync(true);
+
+function walls(){
+  for(const [k] of ALL){
+    const m=new Map();
+    for(const p of picks){
+      if(p.c!==k)continue;const t=clean(p.t);if(!t)continue;
+      const key=t.toLowerCase().replace(/[\s\-–:·.,'"!?]/g,'')||t,o=m.get(key);
+      if(o)o.n++;else m.set(key,{t,n:1});
+    }
+    const list=[...m.values()].sort((a,b)=>b.n-a.n||a.t.localeCompare(b.t,'ko'));
+    const el=$('wall-'+k);el.replaceChildren();
+    if(!list.length){const p=document.createElement('p');p.className='none';p.textContent='아직 비어 있어요. 첫 번째로 붙여 보세요.';el.append(p);continue}
+    list.forEach(o=>{
+      const d=document.createElement('div');d.className='slip';d.textContent=o.t;
+      d.style.setProperty('--s',Math.min(40,18+o.n*4)+'px');
+      if(o.n>1){const s=document.createElement('small');s.textContent=o.n+'명이 골랐어요';d.append(s)}
+      el.append(d);
+    });
+  }
+}
+function route(){
+  const hall=location.hash==='#hall';
+  $('hall').hidden=!hall;$('write').hidden=hall;
+  $('nav-hall').toggleAttribute('aria-current',hall);$('nav-write').toggleAttribute('aria-current',!hall);
+  if(hall)load();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ---------- 시작 ----------
+async function load(){
+  if(!store||opened)return;
+  opened=true;
+  try{picks=await store.list();$('note').textContent='모두 익명이에요. 같은 걸 고른 사람이 많을수록 크게 붙어요.';walls()}
+  catch(x){opened=false;console.error(x);$('note').textContent='전당을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'}
+}
+function start(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+  const o=saved;
+  if(o?.v)S={v:{...o.v},name:o.name||'',line:o.line||'',share:!!o.share,skin:SKINS[o.skin]?o.skin:0,ids:{...o.ids}};
+  delete S.v.food;
+  for(const [k] of ALL){const e=$('f-'+k);e.value=S.v[k]||'';e.oninput=()=>{S.v[k]=e.value;keep();preview()}}
+  $('f-name').value=S.name;$('f-name').oninput=e=>{S.name=e.target.value;keep();preview()};
+  $('f-line').value=S.line;$('f-line').oninput=e=>{S.line=e.target.value;keep();preview()};
+  $('f-share').checked=S.share;$('f-share').onchange=e=>{S.share=e.target.checked;keep()};
+  const mark=()=>SKINS.forEach((_,i)=>$('skin-'+i).setAttribute('aria-pressed',i===S.skin));
+  SKINS.forEach((_,i)=>$('skin-'+i).onclick=()=>{S.skin=i;mark();keep();preview()});
+  mark();buttons();walls();route();preview();
+}
+start();
+import('./store.js').then(m=>m.open()).then(x=>{store=x;if(!$('hall').hidden)load()})
+  .catch(x=>{console.error(x);$('note').textContent='전당에 연결하지 못했어요. Firebase 설정을 확인해 주세요.'});
+}
+</script>
+</body>
+</html>
